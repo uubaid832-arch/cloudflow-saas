@@ -79,11 +79,6 @@ function Onboarding() {
       return false;
     }
 
-    if (!userData.timezone.trim()) {
-      setError("Timezone is required");
-      return false;
-    }
-
     setError("");
     return true;
   };
@@ -296,7 +291,7 @@ function Onboarding() {
                 className="w-full p-4 bg-slate-900 rounded-lg border border-slate-700"
               />
 
-              <input
+              {/* <input
                 type="text"
                 placeholder="Timezone"
                 value={userData.timezone}
@@ -307,7 +302,7 @@ function Onboarding() {
                   })
                 }
                 className="w-full p-4 bg-slate-900 rounded-lg border border-slate-700"
-              />
+              /> */}
 
               <div className="flex gap-4">
                 <button

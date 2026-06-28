@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import productImage from "../../img/overview.png";
 
 function ProductOverview() {
   return (
@@ -27,7 +28,20 @@ function ProductOverview() {
           initial={{ x: 100, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
         >
-          <div className="bg-gradient-to-r from-cyan-500 to-blue-500 h-80 rounded-3xl"></div>
+          <div>
+            <img
+              src={productImage}
+              alt="Dashboard"
+              className="
+    rounded-2xl
+    shadow-2xl
+    w-full
+    transition
+    duration-300
+    hover:scale-105
+  "
+            />{" "}
+          </div>
         </motion.div>
       </div>
     </section>

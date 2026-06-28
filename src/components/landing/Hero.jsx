@@ -25,7 +25,14 @@ function Hero() {
             Start Free Trial
           </Link>
 
-          <button className="border px-8 py-3 rounded-lg">Watch Demo</button>
+          <a
+            href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-lg transition"
+          >
+            Watch Demo Video
+          </a>
         </div>
       </motion.div>
     </section>

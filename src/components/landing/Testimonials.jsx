@@ -26,7 +26,12 @@ function Testimonials() {
 
         <div className="grid md:grid-cols-3 gap-8">
           {testimonials.map((item, index) => (
-            <div key={index} className="bg-slate-900 p-8 rounded-2xl">
+            <div
+              key={index}
+              className="bg-slate-900 p-8 rounded-2xl  transition
+    duration-300
+    hover:scale-105"
+            >
               <p className="text-yellow-400 mb-4">★★★★★</p>
 
               <p className="text-gray-300">"{item.review}"</p>

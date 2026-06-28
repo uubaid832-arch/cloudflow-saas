@@ -35,7 +35,9 @@ function Pricing() {
           {plans.map((plan, index) => (
             <div
               key={index}
-              className={`rounded-2xl p-8 border
+              className={`rounded-2xl p-8 border  transition
+    duration-300
+    hover:scale-105
               ${
                 plan.popular
                   ? "border-cyan-400 bg-slate-900"
