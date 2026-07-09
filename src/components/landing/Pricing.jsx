@@ -1,72 +1,134 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+
 function Pricing() {
+  const [yearly, setYearly] = useState(false);
+
   const plans = [
     {
-      title: "Starter",
-      price: "$9",
-      features: ["5 Projects", "10 Users", "Email Support"],
+      name: "Starter",
+      monthly: 19,
+      yearly: 15,
+      features: [
+        "5 Projects",
+        "Analytics Dashboard",
+        "Email Support",
+        "1 GB Storage",
+      ],
+      popular: false,
     },
     {
-      title: "Professional",
-      price: "$29",
-      popular: true,
+      name: "Professional",
+      monthly: 49,
+      yearly: 39,
       features: [
         "Unlimited Projects",
-        "Analytics Dashboard",
+        "AI Automation",
+        "API Access",
         "Priority Support",
       ],
+      popular: true,
     },
     {
-      title: "Enterprise",
-      price: "$99",
+      name: "Enterprise",
+      monthly: null,
+      yearly: null,
       features: [
-        "Everything Included",
+        "Unlimited Everything",
         "Dedicated Manager",
-        "Advanced Security",
+        "Custom Integrations",
+        "24/7 Support",
       ],
+      popular: false,
     },
   ];
 
   return (
-    <section id="pricing" className="py-24 px-6">
+    <section id="pricing" className="bg-slate-950 py-24 px-6">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl font-bold text-center mb-16">Pricing Plans</h2>
+        <div className="text-center">
+          <h2 className="text-4xl font-bold text-white">Flexible Pricing</h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {plans.map((plan, index) => (
-            <div
-              key={index}
-              className={`rounded-2xl p-8 border  transition
-    duration-300
-    hover:scale-105
-              ${
+          <p className="text-slate-400 mt-4">
+            Choose a plan that grows with your business.
+          </p>
+        </div>
+
+        {/* Toggle */}
+
+        <div className="flex justify-center mt-10">
+          <div className="bg-slate-900 rounded-full p-1 flex">
+            <button
+              onClick={() => setYearly(false)}
+              className={`px-6 py-2 rounded-full transition ${
+                !yearly ? "bg-cyan-500 text-white" : "text-slate-400"
+              }`}
+            >
+              Monthly
+            </button>
+
+            <button
+              onClick={() => setYearly(true)}
+              className={`px-6 py-2 rounded-full transition ${
+                yearly ? "bg-cyan-500 text-white" : "text-slate-400"
+              }`}
+            >
+              Yearly
+            </button>
+          </div>
+        </div>
+
+        {/* Cards */}
+
+        <div className="grid lg:grid-cols-3 gap-8 mt-16">
+          {plans.map((plan) => (
+            <motion.div
+              whileHover={{ y: -10 }}
+              key={plan.name}
+              className={`rounded-3xl border p-8 ${
                 plan.popular
-                  ? "border-cyan-400 bg-slate-900"
-                  : "border-slate-800 bg-slate-950"
+                  ? "border-cyan-500 bg-slate-900"
+                  : "border-slate-800 bg-slate-900"
               }`}
             >
               {plan.popular && (
-                <span className="bg-cyan-500 px-3 py-1 rounded-full text-sm">
+                <span className="bg-cyan-500 text-white px-3 py-1 rounded-full text-sm">
                   Most Popular
                 </span>
               )}
 
-              <h3 className="text-2xl font-bold mt-4">{plan.title}</h3>
+              <h3 className="text-3xl text-white mt-6 font-bold">
+                {plan.name}
+              </h3>
 
-              <p className="text-5xl font-bold my-6">
-                {plan.price}
-                <span className="text-lg">/month</span>
-              </p>
+              <div className="my-8">
+                {plan.monthly ? (
+                  <>
+                    <span className="text-5xl font-bold text-cyan-400">
+                      ${yearly ? plan.yearly : plan.monthly}
+                    </span>
 
-              <ul className="space-y-3 mb-8">
-                {plan.features.map((f, i) => (
-                  <li key={i}>✓ {f}</li>
+                    <span className="text-slate-400">/month</span>
+                  </>
+                ) : (
+                  <span className="text-4xl text-cyan-400 font-bold">
+                    Contact Us
+                  </span>
+                )}
+              </div>
+
+              <ul className="space-y-4">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="text-slate-300">
+                    ✔ {feature}
+                  </li>
                 ))}
               </ul>
 
-              <button className="w-full bg-cyan-500 py-3 rounded-lg">
-                Choose Plan
+              <button className="mt-10 w-full bg-cyan-500 hover:bg-cyan-600 py-3 rounded-xl text-white">
+                Get Started
               </button>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
