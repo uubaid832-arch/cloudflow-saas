@@ -97,7 +97,7 @@ I'm a **Junior Web Developer** specializing in **React.js** and **Tailwind CSS**
 
 <div align="center">
 
-<a href="https://linkedin.com/in/Ubaid-Ullah"><img src="https://img.shields.io/badge/LinkedIn-Connect-6366F1?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
+<a href='https://www.linkedin.com/in/muhammad-ubaid-ullah-bb4911251'><img src="https://img.shields.io/badge/LinkedIn-Connect-6366F1?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
 <a href="mailto:uubaid832@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20Hi-6366F1?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 
 </div>
